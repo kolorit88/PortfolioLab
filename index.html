@@ -3,20 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Тимофей</title>
+    <title>Тимофей - Крутой Разработчик</title>
     <link rel="stylesheet" href="css/styles.css">
+    <!-- Подключаем jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
 </head>
 <body>
 <!-- Header -->
 <header class="header">
     <div class="container">
         <a href="#" class="logo">Тимофей (0)-(0)</a>
+        <button class="menu-toggle" aria-label="Открыть меню">🍔</button>
         <nav class="nav">
             <ul class="nav-list">
                 <li><a href="#about">О себе</a></li>
                 <li><a href="#skills">Навыки</a></li>
                 <li><a href="#portfolio">Портфолио</a></li>
                 <li><a href="#contacts">Контакты</a></li>
+                <li><a href="#" id="open-feedback">Обратная связь</a></li>
             </ul>
         </nav>
     </div>
@@ -31,6 +35,7 @@
             <a href="#portfolio" class="btn">Смотреть работы</a>
         </div>
     </section>
+    <button id="scroll-to-top" class="btn scroll-top-btn" title="Наверх">⬆️</button>
 
     <section id="about" class="about">
         <div class="container">
@@ -50,31 +55,14 @@
     <section id="skills" class="skills">
         <div class="container">
             <h2>Мои навыки</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <h3>HTML5</h3>
-                    <div class="skill-level">
-                        <div class="skill-progress" style="width: 90%;">90%</div>
+            <div class="skills-carousel">
+                <button class="carousel-btn prev">⬅️</button>
+                <div class="skills-carousel-container">
+                    <div class="skills-grid">
+                        <!-- Динамически заполнится из script.js -->
                     </div>
                 </div>
-                <div class="skill-card">
-                    <h3>CSS3</h3>
-                    <div class="skill-level">
-                        <div class="skill-progress" style="width: 85%;">85%</div>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <h3>JavaScript</h3>
-                    <div class="skill-level">
-                        <div class="skill-progress" style="width: 70%;">70%</div>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <h3>Git</h3>
-                    <div class="skill-level">
-                        <div class="skill-progress" style="width: 75%;">75%</div>
-                    </div>
-                </div>
+                <button class="carousel-btn next">➡️</button>
             </div>
         </div>
     </section>
@@ -83,21 +71,7 @@
         <div class="container">
             <h2>Мои работы</h2>
             <div class="portfolio-grid">
-                <article class="portfolio-item">
-                    <img src="images/project-1.JPG" alt="Скриншот проекта 1">
-                    <h3>Телеграм бот-помощник</h3>
-                    <p>Крутой бот, который может парсить долги по учебе с сайта кемГУ и быть файловым менеджером моего пк онлайн</p>
-                </article>
-                <article class="portfolio-item">
-                    <img src="images/project-2.JPG" alt="Скриншот проекта 2">
-                    <h3>Игра на питончике Shards of Power</h3>
-                    <p>Пойду делать мобильные игры и буду зарабатывать много денег</p>
-                </article>
-                <article class="portfolio-item">
-                    <img src="images/project-3.JPG" alt="Скриншот проекта 3">
-                    <h3>Семестрова (или курсовая, я не помню) </h3>
-                    <p>Игра по сети в жанре Tower Defence. Я дофига времени на нее потратил</p>
-                </article>
+                <!-- Динамически заполнится из portfolio.json -->
             </div>
         </div>
     </section>
@@ -107,8 +81,8 @@
             <h2>Мои контакты</h2>
             <p>Свяжитесь со мной удобным для вас способом.</p>
             <ul class="contacts-list">
-                <li><strong>Email:</strong> <a href="golybinnayapochta@golyb.ru">ivanov@example.com</a></li>
-                <li><strong>Телефон:</strong> <a href="tel:+79999999999">+7 (999) 123-45-67</a></li>
+                <li><strong>Email:</strong> <a href="mailto:golybinnayapochta@golyb.ru">golybinnayapochta@golyb.ru</a></li>
+                <li><strong>Телефон:</strong> <a href="tel:+79999999999">+7 (999) 999-99-99</a></li>
             </ul>
             <div class="social-links">
                 <a href="#" class="social-link">GitHub</a>
@@ -119,10 +93,45 @@
     </section>
 </main>
 
+<!-- Модальное окно обратной связи -->
+<div id="feedback-modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close">&times;</span>
+        <h2>Обратная связь</h2>
+        <form id="feedback-form">
+            <div class="form-group">
+                <label for="name">Ваше имя *</label>
+                <input type="text" id="name" name="name" required>
+                <span class="error-message"></span>
+            </div>
+            <div class="form-group">
+                <label for="email">Ваш Email *</label>
+                <input type="email" id="email" name="email" required>
+                <span class="error-message"></span>
+            </div>
+            <div class="form-group">
+                <label for="message">Сообщение *</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+                <span class="error-message"></span>
+            </div>
+            <button type="submit" class="btn">Отправить</button>
+        </form>
+        <div id="form-success" class="form-message success">
+            Спасибо! Ваше сообщение отправлено! 🚀
+        </div>
+        <div id="form-error" class="form-message error">
+            Ошибка! Попробуйте ещё раз. 💩
+        </div>
+    </div>
+</div>
+
 <footer class="footer">
     <div class="container">
         <p>&copy; В подвале огурцы соленые. 🥒🥒🥒</p>
     </div>
 </footer>
+
+<!-- Подключаем наш основной скрипт -->
+<script src="js/script.js"></script>
 </body>
 </html>
