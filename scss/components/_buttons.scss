@@ -1,0 +1,39 @@
+.btn {
+  display: inline-block;
+  padding: $spacing-sm $spacing-xl;
+  @include button-rainbow;
+  color: $color-light;
+  font-weight: bold;
+  border: 3px dashed $color-dark;
+  border-radius: 50px;
+  cursor: pointer;
+  text-shadow: 2px 2px 0 $color-dark;
+  transition: all $transition-slow;
+
+  &:hover {
+    transform: rotate(360deg) scale(1.2);
+    background: linear-gradient(to left, red, orange, yellow, green, blue, indigo, violet);
+  }
+
+  @include mobile {
+    animation: none;
+    background: $color-dark;
+    color: $color-light;
+    border: 3px solid $color-light;
+
+    &:hover {
+      transform: scale(1.1);
+      background: $color-light;
+      color: $color-dark;
+    }
+  }
+
+  &--secondary {
+    background: linear-gradient(135deg, $color-primary, $color-secondary);
+    animation: none;
+
+    &:hover {
+      background: linear-gradient(135deg, $color-secondary, $color-primary);
+    }
+  }
+}

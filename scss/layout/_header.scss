@@ -1,0 +1,34 @@
+.header {
+  background-color: rgba($color-light, 0.9);
+  box-shadow: 0 2px 15px rgba($color-dark, 0.5);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 9999;
+  border-bottom: 5px dotted $color-primary;
+
+  &__container {
+    @include flex-between;
+    padding: $spacing-sm $spacing-md;
+
+    @include mobile {
+      @include flex-column;
+      gap: $spacing-sm;
+      background: $color-primary;
+    }
+  }
+}
+
+.logo {
+  font-size: $font-size-xl;
+  font-weight: bold;
+  background: linear-gradient(45deg, $color-danger, $color-success, $color-info);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: wiggle 0.5s infinite alternate;
+
+  @include mobile {
+    animation: none;
+  }
+}

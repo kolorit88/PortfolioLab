@@ -1,0 +1,61 @@
+// Медиа-запросы
+@mixin mobile {
+  @media (max-width: #{$breakpoint-mobile}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: #{$breakpoint-tablet}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: #{$breakpoint-desktop}) {
+    @content;
+  }
+}
+
+// Flexbox миксины
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// Grid миксины
+@mixin grid-auto-fit($min-width) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax($min-width, 1fr));
+  gap: $spacing-lg;
+}
+
+// Мемные эффекты
+@mixin meme-border {
+  border: 5px solid $color-success;
+  border-radius: 50% 20% / 10% 40%;
+}
+
+@mixin text-glitch {
+  text-shadow: 3px 3px 0 $color-danger,
+  6px 6px 0 $color-success,
+  9px 9px 0 $color-info;
+  animation: glitch 1s infinite;
+}
+
+@mixin button-rainbow {
+  background: $gradient-rainbow;
+  animation: rainbow 2s infinite linear;
+}

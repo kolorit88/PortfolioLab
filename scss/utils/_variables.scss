@@ -1,0 +1,40 @@
+// Цветовая палитра (мемная)
+$color-primary: #ff00ff;
+$color-secondary: #00ffff;
+$color-accent: #ffff00;
+$color-danger: #ff0000;
+$color-success: #00ff00;
+$color-info: #0000ff;
+$color-dark: #000000;
+$color-light: #ffffff;
+
+// Градиенты
+$gradient-rainbow: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
+$gradient-memetic: linear-gradient(45deg, $color-primary, $color-secondary, $color-accent);
+
+// Шрифты
+$font-stack-primary: 'Comic Sans MS', cursive, sans-serif;
+$font-stack-meme: 'Comic Sans MS', 'Wingdings', cursive, sans-serif;
+
+// Размеры шрифтов
+$font-size-base: 1rem;
+$font-size-sm: 0.875rem;
+$font-size-lg: 1.25rem;
+$font-size-xl: 2rem;
+$font-size-xxl: 3rem;
+
+// Отступы
+$spacing-xs: 0.5rem;
+$spacing-sm: 1rem;
+$spacing-md: 1.5rem;
+$spacing-lg: 2rem;
+$spacing-xl: 3rem;
+
+// Breakpoints
+$breakpoint-mobile: 767px;
+$breakpoint-tablet: 1023px;
+$breakpoint-desktop: 1024px;
+
+// Анимации
+$transition-fast: 0.3s ease-in-out;
+$transition-slow: 0.5s ease-in-out;

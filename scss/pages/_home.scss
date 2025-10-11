@@ -1,0 +1,115 @@
+.hero {
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%2300ff00"/><circle cx="50" cy="50" r="40" fill="%23ff00ff"/></svg>') repeat;
+  color: $color-dark;
+  text-align: center;
+  padding: 150px $spacing-md 100px;
+  margin-top: 60px;
+  border: 10px double $color-info;
+
+  &__title {
+    font-size: $font-size-xxl;
+    margin-bottom: $spacing-sm;
+    @include text-glitch;
+
+    @include tablet {
+      animation: none;
+      text-shadow: 2px 2px 0 $color-danger;
+    }
+
+    @include mobile {
+      text-shadow: none;
+      color: $color-accent;
+    }
+  }
+
+  &__description {
+    font-size: $font-size-lg;
+    margin-bottom: $spacing-lg;
+    background: rgba($color-light, 0.8);
+    padding: $spacing-sm;
+    border: 3px solid $color-dark;
+    transform: rotate(-2deg);
+  }
+}
+
+.section {
+  padding: $spacing-xl 0;
+  background: rgba($color-light, 0.8);
+  margin: $spacing-md 0;
+  border: 5px solid;
+  border-image: linear-gradient(45deg, $color-danger, $color-success, $color-info) 1;
+
+  @include mobile {
+    padding: $spacing-lg 0;
+    background: rgba($color-dark, 0.8);
+    color: $color-light;
+    border: 5px solid $color-primary;
+  }
+
+  &__title {
+    @extend h2;
+    margin-bottom: $spacing-lg;
+    background: $color-accent;
+    padding: $spacing-sm;
+    border: 3px dashed $color-dark;
+    transform: rotate(3deg);
+
+    @include mobile {
+      background: $color-dark;
+      color: $color-primary;
+      border: 3px solid $color-accent;
+    }
+  }
+}
+
+.about {
+  &__content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    background: #e0ffff;
+    padding: $spacing-md;
+    border: 3px dotted $color-primary;
+    border-radius: 30px 0 30px 0;
+  }
+
+  &__list {
+    text-align: left;
+    max-width: 600px;
+    margin: 0 auto;
+    background: #ffe4e1;
+    padding: $spacing-md;
+    border: 2px solid $color-dark;
+
+    &-item {
+      margin-bottom: 0.8rem;
+      padding-left: 2rem;
+      position: relative;
+
+      &::before {
+        content: '💩 ';
+        position: absolute;
+        left: 0;
+        font-size: 1.2rem;
+      }
+    }
+  }
+}
+
+.skills-grid {
+  @include grid-auto-fit(250px);
+  max-width: 1000px;
+  margin: 0 auto;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.portfolio-grid {
+  @include grid-auto-fit(300px);
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
