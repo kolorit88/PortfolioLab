@@ -1,0 +1,12 @@
+{
+  "name": "PortfolioLab",
+  "version": "1.0.0",
+  "main": "index.js",
+  "repository": "https://github.com/kolorit88/PortfolioLab.git",
+  "author": "Dungeon master Winnervello <kislicyntima@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "sass:dev": "sass --watch scss:styles.css",
+    "sass:prod": "sass --no-source-map --style compressed scss:css"
+  }
+}

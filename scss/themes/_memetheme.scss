@@ -1,0 +1,65 @@
+// Мемные базовые стили
+body {
+  background: repeating-linear-gradient(45deg, $color-primary, $color-secondary 10%, $color-accent 20%);
+
+  @include mobile {
+    background: $color-dark;
+    color: $color-light;
+  }
+}
+
+// Мемные анимации
+@keyframes rainbow {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+@keyframes wiggle {
+  0% { transform: rotate(-5deg); }
+  100% { transform: rotate(5deg); }
+}
+
+@keyframes glitch {
+  0% { text-shadow: 3px 3px 0 $color-danger, 6px 6px 0 $color-success, 9px 9px 0 $color-info; }
+  50% { text-shadow: -3px -3px 0 $color-danger, -6px -6px 0 $color-success, -9px -9px 0 $color-info; }
+  100% { text-shadow: 3px -3px 0 $color-danger, 6px -6px 0 $color-success, 9px -9px 0 $color-info; }
+}
+
+@keyframes fillBar {
+  0% { width: 0%; }
+  100% { width: attr(style); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-100px) rotate(360deg); }
+}
+
+// Мемные декоративные элементы
+body::before {
+  content: '🚀 МЕМНАЯ ВЕРСТКА 🚀';
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  font-size: 5rem;
+  color: rgba($color-danger, 0.1);
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::after {
+  content: '💩';
+  position: fixed;
+  top: 20%;
+  left: 10%;
+  font-size: 3rem;
+  animation: float 10s infinite ease-in-out;
+}
+
+// Мемный курсор
+@include desktop {
+  body {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="%23ff00ff"/></svg>'), auto;
+  }
+}

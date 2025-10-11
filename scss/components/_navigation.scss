@@ -1,0 +1,36 @@
+.nav {
+  &__list {
+    @include flex-center;
+    gap: $spacing-lg;
+
+    @include mobile {
+      @include flex-column;
+      gap: $spacing-sm;
+    }
+  }
+
+  &__link {
+    font-weight: bold;
+    padding: $spacing-xs $spacing-sm;
+    background: $color-accent;
+    border: 2px solid $color-dark;
+    border-radius: 10px;
+    transition: all $transition-fast;
+
+    &:hover {
+      background: $color-primary;
+      transform: skew(-20deg);
+      color: $color-secondary;
+    }
+
+    @include mobile {
+      background: $color-light;
+      color: $color-dark;
+
+      &:hover {
+        background: $color-accent;
+        transform: none;
+      }
+    }
+  }
+}
